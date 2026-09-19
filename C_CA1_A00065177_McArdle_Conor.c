@@ -3,21 +3,28 @@
 void electrical_power_calculator(double Voltage, double Current)
 {
     double Power = (Voltage * Current);
-printf("%-9s:  %6.2f V\n%-9s:  %6.2f A\n%-9s:  %6.2f W", "Voltage", Voltage, "Current", Current, "Power", Power);
+printf("%-9s:  %6.2f V\n%-9s:  %6.2f A\n%-9s:  %6.2f W\n", "Voltage", Voltage, "Current", Current, "Power", Power);
 }
 
 void analog_to_digital_converter(int ADC_Digital)
 {
     if (ADC_Digital < 0 || ADC_Digital > 4095) {
         printf("Error: Digital Value must be between 0 and 4095.\n");
+        return;
     }
 
     double delta_V = 3.3 / 4096;
+    double lower_bound = ADC_Digital * delta_V;
+    double upper_bound = (ADC_Digital + 1) * delta_V;
+
+    printf("ADC code : %d\n", ADC_Digital);
 }
 
 
 int main()
 {
     electrical_power_calculator(12,1.25);
+    analog_to_digital_converter(2096);
+    analog_to_digital_converter(5000);
 }
 
