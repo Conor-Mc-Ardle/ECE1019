@@ -21,11 +21,18 @@ void analog_to_digital_converter(int ADC_Digital)
     printf("Voltage range : %.6f V <= Vin < %.6f V\n", lower_bound, upper_bound);
 }
 
+void Status_register_decode() {
+    char status = 0xB5;
+    
+    printf("Sensor Fault : %i", (status & (1 << 7)) >> 7);
+}
+
 
 int main()
 {
     electrical_power_calculator(12,1.25);
     analog_to_digital_converter(2745);
     analog_to_digital_converter(5000);
+    Status_register_decode();
 }
 
