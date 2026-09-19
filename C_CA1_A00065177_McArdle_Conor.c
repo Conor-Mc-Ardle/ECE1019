@@ -18,13 +18,14 @@ void analog_to_digital_converter(int ADC_Digital)
     double upper_bound = (ADC_Digital + 1) * delta_V;
 
     printf("ADC code : %d\n", ADC_Digital);
+    printf("Voltage range : %.6f V <= Vin < %.6f V\n", lower_bound, upper_bound);
 }
 
 
 int main()
 {
     electrical_power_calculator(12,1.25);
-    analog_to_digital_converter(2096);
+    analog_to_digital_converter(2745);
     analog_to_digital_converter(5000);
 }
 
