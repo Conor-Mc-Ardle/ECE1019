@@ -24,7 +24,10 @@ void analog_to_digital_converter(int ADC_Digital)
 void Status_register_decode() {
     char status = 0xB5;
     
-    printf("Sensor Fault : %i", (status & (1 << 7)) >> 7);
+    printf("Sensor Fault : %i\n", (status & (1 << 7)) >> 7);
+    printf("Over-temperature : %i\n", (status & (1 << 6)) >> 6);
+    printf("SData ready : %i\n", (status & (1 << 5)) >> 5);
+    printf("Battery low : %i\n", (status & (1 << 4)) >> 4);
 }
 
 
