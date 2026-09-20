@@ -50,6 +50,11 @@ printf("+----------------------+\n"
     channel, voltage, current);
 }
 
+void svg_level_indicator () {
+    FILE *file = fopen("svg_level_indicator.svg","a");
+
+}
+
 
 int main()
 {
@@ -58,5 +63,6 @@ int main()
     analog_to_digital_converter(5000);
     Status_register_decode();
     instrument_readout_display();
+    svg_level_indicator ();
 }
 
