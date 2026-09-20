@@ -3,13 +3,13 @@
 void electrical_power_calculator(double Voltage, double Current)
 {
     double Power = (Voltage * Current);
-printf("%-9s:  %6.2f V\n%-9s:  %6.2f A\n%-9s:  %6.2f W\n", "Voltage", Voltage, "Current", Current, "Power", Power);
+printf("%-9s:  %6.2f V\n%-9s:  %6.2f A\n%-9s:  %6.2f W\n\n", "Voltage", Voltage, "Current", Current, "Power", Power);
 }
 
 void analog_to_digital_converter(int ADC_Digital)
 {
     if (ADC_Digital < 0 || ADC_Digital > 4095) {
-        printf("Error: Digital Value must be between 0 and 4095.\n");
+        printf("Error: Digital Value must be between 0 and 4095.\n\n");
         return;
     }
 
@@ -18,19 +18,19 @@ void analog_to_digital_converter(int ADC_Digital)
     double upper_bound = (ADC_Digital + 1) * delta_V;
 
     printf("ADC code : %d\n", ADC_Digital);
-    printf("Voltage range : %.6f V <= Vin < %.6f V\n", lower_bound, upper_bound);
+    printf("Voltage range : %.6f V <= Vin < %.6f V\n\n", lower_bound, upper_bound);
 }
 
 void Status_register_decode() {
-    char status = 0xB5;
-    printf("Status register  : 0x%02X\n", status);
+    unsigned char status = 0xB5;
+    printf("Status register  : 0x%X\n", status);
     printf("Sensor Fault     : %1i\n", (status & (1 << 7)) >> 7);
     printf("Over-temperature : %1i\n", (status & (1 << 6)) >> 6);
     printf("Data ready       : %1i\n", (status & (1 << 5)) >> 5);
     printf("Battery low      : %1i\n", (status & (1 << 4)) >> 4);
 
     char last_4_set_0 = 0xF;
-    printf("Range            : %1i\n", (status & last_4_set_0));
+    printf("Range            : %1i\n\n", (status & last_4_set_0));
 
 }
 
