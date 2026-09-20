@@ -34,6 +34,19 @@ void Status_register_decode() {
 
 }
 
+void instrument_readout_display () {
+    double voltage = 2.735;
+    double current = 0.418;
+    int channel = 3;
+
+printf("SENSOR MONITOR\n"
+    "INPUT \\ ADC\n"
+    "Channel: %-10d\n"
+    "Voltage: %-10.3f V\n"
+    "Current: %-10.3f A\n", 
+    channel, voltage, current);
+}
+
 
 int main()
 {
@@ -41,5 +54,6 @@ int main()
     analog_to_digital_converter(2745);
     analog_to_digital_converter(5000);
     Status_register_decode();
+    instrument_readout_display();
 }
 
