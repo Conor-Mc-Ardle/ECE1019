@@ -40,13 +40,14 @@ void instrument_readout_display () {
     int channel = 3;
 
 printf("+----------------------+\n"
-       "|    %-17s |\n"
-    "INPUT \\ ADC\n"
-    "Channel: %-10d\n"
-    "Voltage: %-10.3f V\n"
-    "Current: %-10.3f A\n"
-    "+----------------------+\n", 
-    "SENSOR MONITOR", channel, voltage, current);
+       "|    SENSOR MONITOR    |\n"
+       "|    INPUT \\ ADC       |\n"
+       "|                      |\n"
+       "| Channel: %-8d    |\n"
+       "| Voltage: %-8.3f V  |\n"
+       "| Current: %-8.3f A  |\n"
+       "+----------------------+\n", 
+    channel, voltage, current);
 }
 
 
