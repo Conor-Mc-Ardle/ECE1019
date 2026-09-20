@@ -39,12 +39,14 @@ void instrument_readout_display () {
     double current = 0.418;
     int channel = 3;
 
-printf("SENSOR MONITOR\n"
+printf("+----------------------+\n"
+       "|    %-17s |\n"
     "INPUT \\ ADC\n"
     "Channel: %-10d\n"
     "Voltage: %-10.3f V\n"
-    "Current: %-10.3f A\n", 
-    channel, voltage, current);
+    "Current: %-10.3f A\n"
+    "+----------------------+\n", 
+    "SENSOR MONITOR", channel, voltage, current);
 }
 
 
