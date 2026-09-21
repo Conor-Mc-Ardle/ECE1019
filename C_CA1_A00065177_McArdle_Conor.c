@@ -59,11 +59,11 @@ void svg_level_indicator (int percent) {
     FILE *file = fopen("svg_level_indicator.svg","w");
 
     fprintf(file, "<svg width=\"750\" height=\"375\" xmlns=\"http://www.w3.org/2000/svg\">\n");
-    fprintf(file, "<rect x=\"125\" y=\"0\" width=\"500\" height=\"200\" fill=\"darkgray\" stroke=\"black\"/>\n");
-    fprintf(file ,"<text x=\"310\" y=\"40\" font-size=\"32\" fill=\"black\" >Signal Level</text>\n" );
-    fprintf(file, "<rect x=\"259\" y=\"74\" width= \"252\" height=\"22\" rx=\"10\" ry=\"10\" fill=\"darkgrey\" stroke-width=\"3\" stroke=\"black\"/>\n");
-    fprintf(file, "<rect x=\"260\" y=\"75\" width= \"%d\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"green\" stroke-width=\"3\" stroke=\"black\" />\n", percent_value);
-    fprintf(file ,"<text x=\"360\" y=\"135\" font-size=\"26\" fill=\"black\" >%d %%</text>\n", percent );
+    fprintf(file, "<rect x=\"125\" y=\"10\" width=\"500\" height=\"200\" fill=\"darkgray\" stroke=\"black\"/>\n");
+    fprintf(file ,"<text x=\"300\" y=\"60\" font-size=\"32\" fill=\"black\" >Signal Level</text>\n" );
+    fprintf(file, "<rect x=\"254\" y=\"94\" width= \"252\" height=\"22\" rx=\"10\" ry=\"10\" fill=\"darkgrey\" stroke-width=\"3\" stroke=\"black\"/>\n");
+    fprintf(file, "<rect x=\"255\" y=\"95\" width= \"%d\" height=\"20\" rx=\"10\" ry=\"10\" fill=\"green\" stroke-width=\"3\" stroke=\"black\" />\n", percent_value);
+    fprintf(file ,"<text x=\"355\" y=\"155\" font-size=\"26\" fill=\"black\" >%d %%</text>\n", percent );
     fprintf(file, "</svg>\n");
 
     fclose(file);

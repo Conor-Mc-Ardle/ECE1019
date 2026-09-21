@@ -1,7 +1,7 @@
 <svg width="750" height="375" xmlns="http://www.w3.org/2000/svg">
-<rect x="125" y="0" width="500" height="200" fill="darkgray" stroke="black"/>
-<text x="310" y="40" font-size="32" fill="black" >Signal Level</text>
-<rect x="259" y="74" width= "252" height="22" rx="10" ry="10" fill="darkgrey" stroke-width="3" stroke="black"/>
-<rect x="260" y="75" width= "187" height="20" rx="10" ry="10" fill="green" stroke-width="3" stroke="black" />
-<text x="360" y="135" font-size="26" fill="black" >75 %</text>
+<rect x="125" y="10" width="500" height="200" fill="darkgray" stroke="black"/>
+<text x="300" y="60" font-size="32" fill="black" >Signal Level</text>
+<rect x="254" y="94" width= "252" height="22" rx="10" ry="10" fill="darkgrey" stroke-width="3" stroke="black"/>
+<rect x="255" y="95" width= "187" height="20" rx="10" ry="10" fill="green" stroke-width="3" stroke="black" />
+<text x="355" y="155" font-size="26" fill="black" >75 %</text>
 </svg>
