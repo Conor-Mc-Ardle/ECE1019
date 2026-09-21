@@ -53,6 +53,10 @@ printf("+----------------------+\n"
 void svg_level_indicator () {
     FILE *file = fopen("svg_level_indicator.svg","a");
 
+    fprintf(file, "<svg width=\"400\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\">\n");
+    fprintf(file, "<rect x=\"20\" y=\"20\" width=\"360\" height=\"160\" fill=\"lightgray\" stroke=\"black\"/>\n");
+    fprintf(file, "</svg>\n");
+
 }
 
 
