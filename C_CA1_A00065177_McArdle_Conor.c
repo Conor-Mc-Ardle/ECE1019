@@ -50,13 +50,19 @@ printf("+----------------------+\n"
     channel, voltage, current);
 }
 
-void svg_level_indicator () {
+void svg_level_indicator (int percent) {
+    if (percent < 0 || percent > 100) {
+        printf("Error: Value must be between 0 and 100.\n\n");
+        return;
+    }
+    int percent_value = percent * 2.5;
     FILE *file = fopen("svg_level_indicator.svg","w");
 
     fprintf(file, "<svg width=\"750\" height=\"375\" xmlns=\"http://www.w3.org/2000/svg\">\n");
     fprintf(file, "<rect x=\"125\" y=\"0\" width=\"500\" height=\"200\" fill=\"darkgray\" stroke=\"black\"/>\n");
-    fprintf(file ,"<text x=\"225\" y=\"40\" font-size=\"32\" fill=\"black\" >Signal Level</text>\n" );
-    fprintf(file, "rect x=\"200\" y=\"75\" width= \"100\" height=\"20\" fill=\"green\" stroke=\"black\"/>\n");
+    fprintf(file ,"<text x=\"270\" y=\"40\" font-size=\"32\" fill=\"black\" >Signal Level</text>\n" );
+    fprintf(file, "<rect x=\"270\" y=\"75\" width= \"250\" height=\"20\" rx=\"20\" ry=\"20\" fill=\"darkgrey\" stroke-width=\"3\" stroke=\"black\"/>\n");
+    fprintf(file, "<rect x=\"270\" y=\"75\" width= \"%d\" height=\"20\" rx=\"20\" ry=\"20\" fill=\"green\"/>\n", percent_value);
     fprintf(file, "</svg>\n");
 
     fclose(file);
@@ -70,6 +76,6 @@ int main()
     analog_to_digital_converter(5000);
     Status_register_decode();
     instrument_readout_display();
-    svg_level_indicator ();
+    svg_level_indicator (75);
 }
 
