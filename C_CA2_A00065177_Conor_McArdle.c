@@ -8,7 +8,21 @@ double voltage_calc (double R, double L, double C, double f) {
     return V;
 }
 
+double median_3 (double A, double B, double C) {
+    if ((A >= B && A <= C) || (A <= B && A >= C)) {
+        return A;
+    }
+    else if ((B >= A && B <= C) || (B <= A && B >= C)) {
+        return B;
+    }
+    else {
+        return C;
+    }
+}
+
 int main () {
     double test = voltage_calc(200, 1.0e-6, 3.0e-6, 100e3);
-    printf("Answer %.6f", test);
+    printf("Answer %.6f\n", test);
+    double test2 = median_3(4,-6,-8);
+    printf("Answer %.6f", test2);
 }
