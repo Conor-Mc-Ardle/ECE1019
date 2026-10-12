@@ -20,9 +20,22 @@ double median_3 (double A, double B, double C) {
     }
 }
 
+unsigned int event_counter () {
+    static unsigned int ecount;
+    ecount++;
+    return ecount;
+}
+
 int main () {
     double test = voltage_calc(200, 1.0e-6, 3.0e-6, 100e3);
     printf("Answer %.6f\n", test);
+    
     double test2 = median_3(4,-6,-8);
-    printf("Answer %.6f", test2);
+    printf("Answer %.6f\n", test2);
+
+    for (int i = 0; i < 5; i++) {
+        printf("%u ", event_counter());
+    }
+
+
 }
