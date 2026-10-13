@@ -26,10 +26,23 @@ unsigned int event_counter () {
     return ecount;
 }
 
+unsigned int sensor_scale (double Vin) {
+    double scale = round(43.48*Vin - 21.74);
+    if (2.8 >= Vin && Vin >= 0.5) {
+        return(scale);
+    }
+    else if (Vin > 2.8) {
+        return(100);
+    }
+    else {
+        return(0);
+    }
+}
+
 int main () {
     double test = voltage_calc(200, 1.0e-6, 3.0e-6, 100e3);
     printf("Answer %.6f\n", test);
-    
+
     double test2 = median_3(4,-6,-8);
     printf("Answer %.6f\n", test2);
 
@@ -37,5 +50,7 @@ int main () {
         printf("%u ", event_counter());
     }
 
+    unsigned int test3 = sensor_scale(6.4);
+    printf("\nAnswer: %u%%", test3);
 
 }
