@@ -1,0 +1,92 @@
+#include <stdio.h>
+#include <math.h>
+#include "GeoDraw.h"
+
+double voltage_calc (double R, double L, double C, double f) {
+    double B = (2*M_PI*f*C) - (1/(2*M_PI*f*L));
+    double sqrt_btm = sqrt(1 + R*R*B*B);
+    double V = 1/(sqrt_btm);
+    return V;
+}
+
+double median_3 (double A, double B, double C) {
+    if ((A >= B && A <= C) || (A <= B && A >= C)) {
+        return A;
+    }
+    else if ((B >= A && B <= C) || (B <= A && B >= C)) {
+        return B;
+    }
+    else {
+        return C;
+    }
+}
+
+unsigned int event_counter () {
+    static unsigned int ecount;
+    ecount++;
+    return ecount;
+}
+
+unsigned int sensor_scale (double Vin) {
+    double scale = round(43.48*Vin - 21.74);
+    if (2.8 >= Vin && Vin >= 0.5) {
+        return(scale);
+    }
+    else if (Vin > 2.8) {
+        return(100);
+    }
+    else {
+        return(0);
+    }
+}
+
+void plotSensor() {
+    gd_resetCanvasSize(600, 600);
+    gd_setCanvasColor(BLACK);
+    gd_clear();
+
+    gd_setPenColor(WHITE);
+    gd_setPenWidth(1);
+    gd_line(100, 500, 500, 500);
+    gd_line(100, 100, 100, 500);
+
+    for (int mV = 0; mV <= 3300; mV++) {
+        double v = mV / 1000.0;
+        unsigned int percent_v = sensor_scale(v);
+        double x = 100.0 + (v / 3.3) * 400.0;
+        double y = 500.0 - (percent_v / 100.0) * 400.0;
+        gd_point(x, y);
+    }
+    gd_setTextColor(WHITE);
+    gd_setTextAlignment(CENTER);
+    gd_text("Sensor Transfer Characteristic", 300, 40);
+
+
+    gd_setTextSize(12);
+    gd_setTextAlignment(CENTER);
+    gd_text("0 V", 100, 520);
+    gd_text("3.3 V", 500, 520);
+
+    gd_setTextAlignment(RIGHT);
+    gd_text("0%", 90, 505);
+    gd_text("100%", 90, 95);
+
+    gd_save("sensor_plot.html");
+}
+
+int main () {
+    double test = voltage_calc(200, 1.0e-6, 3.0e-6, 100e3);
+    printf("Answer %.6f\n", test);
+
+    double test2 = median_3(4,-6,-8);
+    printf("Answer %.6f\n", test2);
+
+    for (int i = 0; i < 5; i++) {
+        printf("%u ", event_counter());
+    }
+
+    unsigned int test3 = sensor_scale(6.4);
+    printf("\nAnswer: %u%%", test3);
+
+    plotSensor();
+}
