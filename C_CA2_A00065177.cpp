@@ -128,7 +128,7 @@ void Digital_SensorS() {
     gd_setCanvasColor(BLACK);
     gd_clear();
 
-    
+    gd_setPenWidth(2);
     unsigned char Previous = 0;
         for (int t = 0; t < 200; t++) {
         unsigned char state = Noisy_dSensor();           // one call per frame
@@ -185,4 +185,6 @@ int main () {
     plotSensor();
 
     SpiralPlot( 75, 1.0, 1.2);
+
+    Digital_SensorS();
 }
