@@ -181,7 +181,7 @@ double Parallel_LC_Frequency(double R, double L, double C, double frequency) {
     return Vr;
 }
 
-void RLC_Plot() {
+void RLC_Plot(double C) {
     gd_resetCanvasSize(600, 600);
     gd_setCanvasColor(BLACK);
     gd_clear();
@@ -208,14 +208,29 @@ void RLC_Plot() {
 
     gd_setPenWidth(2);
     gd_setPenColor(RED);
-    for (int f = 0; f < 340; f++) {
-        double freq = f * 1000;
-        double Vr = Parallel_LC_Frequency(1000, 1e-3, 1e-9, freq);
+    for (int f = 0; f < 3400; f++) {
+        double freq = f * 100;
+        double Vr = Parallel_LC_Frequency(1000, 1e-3, C, freq);
         gd_point(100 + freq * 400 / 340000, 500 - Vr * 400);
     }
 
     gd_save("RLC_Plot.html");
 
+}
+
+void RLC_Plot_B() {
+    const double C_min = 10e-12;
+    const double C_max = 100e-12;
+
+    gd_resetCanvasSize(600, 600);
+    gd_set_CanvasColor(BLACK);
+    gd_clear();
+
+    for (int c = 0; c < 100; c++) {
+        double Cap = C_min + c * (C_max - C_min) / 99;
+        RLC_Plot(Cap);
+        gd_pause(100);
+    }
 }
 
 int main () {
