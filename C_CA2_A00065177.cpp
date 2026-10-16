@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <math.h>
 #include "GeoDraw.h"
+#include <time.h>
+#include <stdlib.h>
 
 double voltage_calc (double R, double L, double C, double f) {
     double B = (2*M_PI*f*C) - (1/(2*M_PI*f*L));
@@ -102,6 +104,16 @@ void SpiralPlot(double initial_radius, double rotation_rate, double radius_facto
     }
 
     gd_save("Spiral_Plot.html");
+
+}
+
+unsigned char Noisy_dSensor() {
+    static unsigned char state = 0;
+    static int seeded = 0;
+    if (!seeded) {
+        srand(time(NULL));
+        SEEDED = 1;
+    }
 
 }
 
