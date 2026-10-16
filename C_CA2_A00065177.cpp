@@ -128,9 +128,10 @@ void Digital_SensorS() {
     gd_setCanvasColor(BLACK);
     gd_clear();
 
+
     gd_setPenWidth(2);
     unsigned char Previous = 0;
-        for (int t = 0; t < 200; t++) {
+        for (int t = 0; t < 100; t++) {
         unsigned char state = Noisy_dSensor();           // one call per frame
         int andValue = ((state & 0x0F) == 0x0F);         // 1 if all four are on
         unsigned char all = (state & 0x0F) | (andValue << 4);
@@ -163,7 +164,8 @@ void Digital_SensorS() {
     
     gd_setTextColor(WHITE);
     gd_setTextAlignment(CENTER);
-    gd_text("Digital Sensor", 300, 40);
+    gd_text("Digital Sensor", 300, 30);
+    gd_text("S0", 50, 60);
 
     gd_save("Digital_Noisy_Sensor.html");
 }
