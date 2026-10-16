@@ -191,7 +191,7 @@ void RLC_Plot(double C, bool PlotB) {
     gd_line(100, 500, 500, 500);
     gd_line(100, 100, 100, 500);
 
-    if (!PlotB) {
+    if (PlotB == false) {
         gd_setPenColor(GREEN);
         gd_line(290, 100, 290, 500);
         gd_setTextAlignment(CENTER);
@@ -216,8 +216,9 @@ void RLC_Plot(double C, bool PlotB) {
         gd_point(100 + freq * 400 / 340000, 500 - Vr * 400);
     }
 
-    gd_save("RLC_Plot.html");
-
+    if (PlotB == false) {
+        gd_save("RLC_Plot.html");
+    }
 }
 
 void RLC_Plot_B() {
