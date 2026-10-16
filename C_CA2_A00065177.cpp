@@ -74,6 +74,35 @@ void plotSensor() {
     gd_save("sensor_plot.html");
 }
 
+
+void SpiralPlot(double initial_radius, double rotation_rate, double radius_factor) {
+    gd_resetCanvasSize(500,500);
+    gd_setCanvasColor(BLACK);
+    gd_clear();
+
+    gd_setPenColor(WHITE);
+    gd_setPenWidth(1);
+    gd_point(250, 250);
+
+    gd_line(100, 500, 500, 500);
+    gd_line(100, 100, 100, 500);
+
+    gd_setPenColor(RED);
+    for (int i = 0; i < 600; i++) {
+        double theta = 2 * PI * i / 100;
+        double r = initial_radius * pow(radius_factor, i/ 100.0);
+        double x = 250 + r * cos(theta);
+        double y = 250 + r * sin(theta);
+        gd_point(x, y);
+
+    }
+    gd_setTextColor(WHITE);
+    gd_setTextAlignment(CENTER);
+    gd_text("Spiral Trajectory", 220, 220);
+
+    gd_save("Spiral_Trajectory.html");
+}
+
 int main () {
     double test = voltage_calc(200, 1.0e-6, 3.0e-6, 100e3);
     printf("Answer %.6f\n", test);
