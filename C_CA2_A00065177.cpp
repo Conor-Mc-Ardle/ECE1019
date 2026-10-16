@@ -161,7 +161,6 @@ void Digital_SensorS() {
         gd_pause(50);
     }
 
-    
     gd_setTextColor(WHITE);
     gd_setTextAlignment(CENTER);
     gd_text("Digital Sensor", 300, 30);
@@ -169,9 +168,54 @@ void Digital_SensorS() {
     gd_text("S1", 40, 130);
     gd_text("S2", 40, 190);
     gd_text("S3", 40, 250);
-    gd_text("S4", 40, 310);
+    gd_text("AND", 40, 310);
 
     gd_save("Digital_Noisy_Sensor.html");
+}
+
+double Parallel_LC_Frequency(double R, double L, double C, double frequency) {
+    double angular_freq = 2 * PI * frequency;
+    double X_L = angular_freq * C;
+    double X_C = 1 / (angular_freq * L);
+    double Vr = 1 / sqrt(1 + (R * R) * ((X_C - X_L) * (X_C - X_L)));
+    return Vr;
+}
+
+void RLC_Plot() {
+    gd_resetCanvasSize(600, 600);
+    gd_setCanvasColor(BLACK);
+    gd_clear();
+
+    gd_setPenColor(WHITE);
+    gd_setPenWidth(1);
+    gd_line(100, 500, 500, 500);
+    gd_line(100, 100, 100, 500);
+
+    gd_setPenColor(GREEN);
+    gd_line(290, 100, 290, 500);
+    gd_setTextAlignment(CENTER);
+    gd_text("Resonant Frequency : 159.155kHz", 320, 520);
+
+    gd_setTextColor(WHITE);
+    gd_setTextSize(14);
+    gd_text("RLC Plot", 250, 30);
+    gd_setTextSize(12);
+    gd_text("1 Vpp", 75, 100);
+    gd_text("0 Vpp", 75, 500);
+    gd_text("0kHz", 90, 520);
+    gd_text("340kHz", 510, 520 );
+
+
+    gd_setPenWidth(2);
+    gd_setPenColor(RED);
+    for (int f = 0; f < 340; f++) {
+        double freq = f * 1000;
+        double Vr = Parallel_LC_Frequency(1000, 1e-3, 1e-9, freq);
+        gd_point(100 + freq * 400 / 340000, 500 - Vr * 400);
+    }
+
+    gd_save("RLC_Plot.html");
+
 }
 
 int main () {
@@ -193,4 +237,6 @@ int main () {
     SpiralPlot( 75, 1.0, 1.2);
 
     Digital_SensorS();
+
+    RLC_Plot();
 }
