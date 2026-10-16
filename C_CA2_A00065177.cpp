@@ -181,7 +181,7 @@ double Parallel_LC_Frequency(double R, double L, double C, double frequency) {
     return Vr;
 }
 
-void RLC_Plot(double C) {
+void RLC_Plot(double C, bool PlotB) {
     gd_resetCanvasSize(600, 600);
     gd_setCanvasColor(BLACK);
     gd_clear();
@@ -191,19 +191,21 @@ void RLC_Plot(double C) {
     gd_line(100, 500, 500, 500);
     gd_line(100, 100, 100, 500);
 
-    gd_setPenColor(GREEN);
-    gd_line(290, 100, 290, 500);
-    gd_setTextAlignment(CENTER);
-    gd_text("Resonant Frequency : 159.155kHz", 320, 520);
+    if (!PlotB) {
+        gd_setPenColor(GREEN);
+        gd_line(290, 100, 290, 500);
+        gd_setTextAlignment(CENTER);
+        gd_text("Resonant Frequency : 159.155kHz", 320, 520);
+        gd_setTextColor(WHITE);
+        gd_setTextSize(14);
+        gd_text("RLC Plot", 250, 30);
+        gd_setTextSize(12);
+        gd_text("0kHz", 90, 520);
+        gd_text("340kHz", 510, 520 );
+    }
 
-    gd_setTextColor(WHITE);
-    gd_setTextSize(14);
-    gd_text("RLC Plot", 250, 30);
-    gd_setTextSize(12);
     gd_text("1 Vpp", 75, 100);
     gd_text("0 Vpp", 75, 500);
-    gd_text("0kHz", 90, 520);
-    gd_text("340kHz", 510, 520 );
 
 
     gd_setPenWidth(2);
@@ -228,9 +230,15 @@ void RLC_Plot_B() {
 
     for (int c = 0; c < 100; c++) {
         double Cap = C_min + c * (C_max - C_min) / 99;
-        RLC_Plot(Cap);
+        RLC_Plot(Cap, true);
         gd_pause(100);
     }
+    gd_setTextColor(WHITE);
+    gd_setTextSize(14);
+    gd_text("RLC Plot B", 250, 30);
+    gd_setTextSize(12);
+    gd_text("10e-12", 90, 520);
+    gd_text("100e-12", 510, 520 );
     gd_save("RLC_Plot_B.html");
 }
 
@@ -254,7 +262,7 @@ int main () {
 
     Digital_SensorS();
 
-    RLC_Plot(1e-9);
+    RLC_Plot(1e-9, false);
 
     RLC_Plot_B();
 }
