@@ -112,9 +112,15 @@ unsigned char Noisy_dSensor() {
     static int seeded = 0;
     if (!seeded) {
         srand(time(NULL));
-        SEEDED = 1;
+        seeded = 1;
     }
-
+    
+    for (int bit = 0; bit < 4; bit++) {
+        if (rand() % 5 == 0) {
+            state ^= (1 << bit);
+        }
+    }
+    return state;
 }
 
 int main () {
