@@ -84,6 +84,11 @@ void SpiralPlot(double initial_radius, double rotation_rate, double radius_facto
     gd_setPenWidth(2);
     gd_point(250, 250);
 
+    gd_setTextColor(WHITE);
+    gd_setTextSize(14);
+    gd_setTextAlignment(CENTER);
+    gd_text("Spiral Trajectory", 250, 30);
+
     gd_setPenColor(RED);
     for (int i = 0; i < 600; i++) {
         double theta = 2 * PI * i / 100;
@@ -91,13 +96,10 @@ void SpiralPlot(double initial_radius, double rotation_rate, double radius_facto
         double x = 250 + r * cos(theta);
         double y = 250 + r * sin(theta);
         gd_point(x, y);
-        double pause_rate = 1000 / (rotation_rate * 100);
+        unsigned int pause_rate = 1000 / (rotation_rate * 100);
         gd_pause(pause_rate);
 
     }
-    gd_setTextColor(WHITE);
-    gd_setTextAlignment(CENTER);
-    gd_text("Spiral Trajectory", 250, 15);
 
     gd_save("Spiral_Plot.html");
 
