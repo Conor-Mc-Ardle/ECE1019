@@ -81,11 +81,8 @@ void SpiralPlot(double initial_radius, double rotation_rate, double radius_facto
     gd_clear();
 
     gd_setPenColor(WHITE);
-    gd_setPenWidth(1);
+    gd_setPenWidth(2);
     gd_point(250, 250);
-
-    gd_line(100, 500, 500, 500);
-    gd_line(100, 100, 100, 500);
 
     gd_setPenColor(RED);
     for (int i = 0; i < 600; i++) {
@@ -94,13 +91,16 @@ void SpiralPlot(double initial_radius, double rotation_rate, double radius_facto
         double x = 250 + r * cos(theta);
         double y = 250 + r * sin(theta);
         gd_point(x, y);
+        double pause_rate = 1000 / (rotation_rate * 100);
+        gd_pause(pause_rate);
 
     }
     gd_setTextColor(WHITE);
     gd_setTextAlignment(CENTER);
-    gd_text("Spiral Trajectory", 220, 220);
+    gd_text("Spiral Trajectory", 250, 15);
 
-    gd_save("Spiral_Trajectory.html");
+    gd_save("Spiral_Plot.html");
+
 }
 
 int main () {
@@ -118,4 +118,6 @@ int main () {
     printf("\nAnswer: %u%%", test3);
 
     plotSensor();
+
+    SpiralPlot( 75, 1.0, 1.2);
 }
