@@ -123,6 +123,51 @@ unsigned char Noisy_dSensor() {
     return state;
 }
 
+void Digital_SensorS() {
+    gd_resetCanvasSize(600, 600);
+    gd_setCanvasColor(BLACK);
+    gd_clear();
+
+    
+    unsigned char Previous = 0;
+        for (int t = 0; t < 200; t++) {
+        unsigned char state = Noisy_dSensor();           // one call per frame
+        int andValue = ((state & 0x0F) == 0x0F);         // 1 if all four are on
+        unsigned char all = (state & 0x0F) | (andValue << 4);
+
+        if (t == 0) Previous = all;                       // no false edge on frame 0
+
+        double x = 50 + t * 3;
+        double xNext = x + 3;
+
+        for (int k = 0; k < 5; k++) {
+            if (k == 0) gd_setPenColor(CYAN);
+            else if (k == 1) gd_setPenColor(YELLOW);
+            else if (k == 2) gd_setPenColor(MAGENTA);
+            else if (k == 3) gd_setPenColor(ORANGE);
+            else gd_setPenColor(GREEN);
+
+            double low = 80 + k * 60;
+            double high = low - 30;
+            double yOld = ((Previous >> k) & 1) ? high : low;
+            double yNew = ((all >> k) & 1) ? high : low;
+
+            gd_line(x, yOld, x, yNew);       // vertical edge (zero length if no change)
+            gd_line(x, yNew, xNext, yNew);   // horizontal run
+        }
+
+        Previous = all;
+        gd_pause(50);
+    }
+
+    
+    gd_setTextColor(WHITE);
+    gd_setTextAlignment(CENTER);
+    gd_text("Digital Sensor", 300, 40);
+
+    gd_save("Digital_Noisy_Sensor.html");
+}
+
 int main () {
     double test = voltage_calc(200, 1.0e-6, 3.0e-6, 100e3);
     printf("Answer %.6f\n", test);
