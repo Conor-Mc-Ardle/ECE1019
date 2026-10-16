@@ -223,7 +223,7 @@ void RLC_Plot_B() {
     const double C_max = 100e-12;
 
     gd_resetCanvasSize(600, 600);
-    gd_set_CanvasColor(BLACK);
+    gd_setCanvasColor(BLACK);
     gd_clear();
 
     for (int c = 0; c < 100; c++) {
@@ -231,6 +231,7 @@ void RLC_Plot_B() {
         RLC_Plot(Cap);
         gd_pause(100);
     }
+    gd_save("RLC_Plot_B.html");
 }
 
 int main () {
@@ -253,5 +254,7 @@ int main () {
 
     Digital_SensorS();
 
-    RLC_Plot();
+    RLC_Plot(1e-9);
+
+    RLC_Plot_B();
 }
