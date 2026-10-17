@@ -132,11 +132,11 @@ void Digital_SensorS() {
     gd_setPenWidth(2);
     unsigned char Previous = 0;
         for (int t = 0; t < 170; t++) {
-        unsigned char state = Noisy_dSensor();           // one call per frame
-        int andValue = ((state & 0x0F) == 0x0F);         // 1 if all four are on
+        unsigned char state = Noisy_dSensor();           
+        int andValue = ((state & 0x0F) == 0x0F);        
         unsigned char all = (state & 0x0F) | (andValue << 4);
 
-        if (t == 0) Previous = all;                       // no false edge on frame 0
+        if (t == 0) Previous = all;                  
 
         double x = 50 + t * 3;
         double xNext = x + 3;
@@ -153,8 +153,8 @@ void Digital_SensorS() {
             double yOld = ((Previous >> k) & 1) ? high : low;
             double yNew = ((all >> k) & 1) ? high : low;
 
-            gd_line(x, yOld, x, yNew);       // vertical edge (zero length if no change)
-            gd_line(x, yNew, xNext, yNew);   // horizontal run
+            gd_line(x, yOld, x, yNew);
+            gd_line(x, yNew, xNext, yNew);   
         }
 
         Previous = all;
@@ -181,9 +181,7 @@ double Parallel_LC_Frequency(double R, double L, double C, double frequency) {
     return Vr;
 }
 
-void RLC_Plot(double C, bool PlotB) {
-    gd_resetCanvasSize(600, 600);
-    gd_setCanvasColor(BLACK);
+void RLC_Plot(double C, bool PlotB, double L, double R) {
     gd_clear();
 
     gd_setPenColor(WHITE);
@@ -212,7 +210,7 @@ void RLC_Plot(double C, bool PlotB) {
     gd_setPenColor(RED);
     for (int f = 0; f < 3400; f++) {
         double freq = f * 100;
-        double Vr = Parallel_LC_Frequency(1000, 1e-3, C, freq);
+        double Vr = Parallel_LC_Frequency(R, L, C, freq);
         gd_point(100 + freq * 400 / 340000, 500 - Vr * 400);
     }
 
@@ -224,23 +222,33 @@ void RLC_Plot(double C, bool PlotB) {
 void RLC_Plot_B() {
     const double C_min = 10e-12;
     const double C_max = 100e-12;
+    const double scale = 50e6 / 340e3;
 
     gd_resetCanvasSize(600, 600);
     gd_setCanvasColor(BLACK);
     gd_clear();
 
+    gd_setTextColor(WHITE);
+    gd_setTextAlignment(CENTER);
+
     for (int c = 0; c < 100; c++) {
         double Cap = C_min + c * (C_max - C_min) / 99;
-        RLC_Plot(Cap, true);
+        RLC_Plot(Cap * scale, true, 2e-6 * scale, 1000);
+        gd_setTextSize(14);
+        gd_text("RLC Plot B", 300, 30);
+        gd_setTextSize(12);
+        gd_text("C = " + gd_to_string(Cap * 1e12, 1) + " pF", 300, 60);
+        gd_text("0 MHz", 100, 520);
+        gd_text("50 MHz", 500, 520);
         gd_pause(100);
     }
-    gd_setTextColor(WHITE);
-    gd_setTextSize(14);
-    gd_text("RLC Plot B", 250, 30);
-    gd_setTextSize(12);
-    gd_text("10e-12", 90, 520);
-    gd_text("100e-12", 510, 520 );
     gd_save("RLC_Plot_B.html");
+}
+
+void RLC_Plot_A() {
+    gd_resetCanvasSize(600, 600);
+    gd_setCanvasColor(BLACK);
+    RLC_Plot(1e-9, false, 1e-3, 1000);
 }
 
 int main () {
@@ -263,7 +271,7 @@ int main () {
 
     Digital_SensorS();
 
-    RLC_Plot(1e-9, false);
+    RLC_Plot_A();
 
     RLC_Plot_B();
 }
