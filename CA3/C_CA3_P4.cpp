@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <string.h>
 
 void reverseString(char *text) {
@@ -19,3 +20,8 @@ void reverseString(char *text) {
     }
 }
 
+int main() {
+    char test[] = "abcdefg";
+    reverseString(test);
+    printf("Reversed Test is: %s\n", test);
+}
