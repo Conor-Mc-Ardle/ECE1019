@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <math.h>
 
-
 double arrayRMS(const double arr[], int n) {
 
     if (n <= 0) {
@@ -20,4 +19,8 @@ void testArrayRMS() {
     double rms = arrayRMS(values + 5, 5);
 
     printf("RMS of the last 5 elements = %f\n", rms);
+}
+
+int main() {
+    testArrayRMS();
 }

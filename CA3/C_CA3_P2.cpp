@@ -1,7 +1,7 @@
 #include <math.h>
 #include <stdio.h>
-#include "C_CA3_P1.cpp"
 
+double arrayRMS(const double arr[], int n);
 
 void sineRMS(double v_pp, double dc_offset) {
     double samples[20];
