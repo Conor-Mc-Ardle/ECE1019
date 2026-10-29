@@ -21,7 +21,3 @@ void testArrayRMS() {
 
     printf("RMS of the last 5 elements = %f\n", rms);
 }
-
-int main() {
-    testArrayRMS();
-}
