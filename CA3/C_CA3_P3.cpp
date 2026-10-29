@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 int strong_password(const char *password) {
     if (!password) {
         return 0;
@@ -16,14 +18,32 @@ int strong_password(const char *password) {
         if (c >= 'a' && c <= 'z') {
             haslower = 1;
         }
-        if (c >= 'A' && c <= 'Z') {
+        else if (c >= 'A' && c <= 'Z') {
             hasupper = 1;
         }
-        if (c >= '0' && c <= '9') {
+        else if (c >= '0' && c <= '9') {
             hasnumber = 1;
         }
-        if (()) {
+        else if ((c >= '!' && c <= '/') ||
+            (c >= ':' && c <= '@') ||
+            (c >= '[' && c <= '`') ||
+            (c >= '{' && c <= '~')) {
             hasspecial = 1;
         }
+    
     }
+    if (lenght >= 8 && haslower && hasupper && hasnumber && hasspecial) {
+        printf("Strong Password\n");
+        return 1;
+    }
+    else {
+        printf("Weak Password\n");
+        return 0;
+    }
+}
+
+int main() {
+    strong_password("Password1!");
+    strong_password("Pass1!");
+    strong_password("password1!");
 }
