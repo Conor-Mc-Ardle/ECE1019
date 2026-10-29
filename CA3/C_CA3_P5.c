@@ -27,3 +27,7 @@ void sensoraverage_test() {
     }
 }
 
+int main() {
+    sensoraverage_test();
+}
+
