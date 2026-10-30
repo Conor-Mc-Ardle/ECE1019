@@ -26,3 +26,29 @@ void stepParticle(particle *p, double dt) {
     p->x += p->velocity_x * dt;
     p->y += p->velocity_y * dt;
 }
+
+void drawParticles(const particle particles[], int n) {
+    for (int i = 0; i < n; i++) {
+        gd_setFillColor(particles[i].colour.r,
+        particles[i].colour.g, particles[i].colour.b);
+        gd_circleFilled(particles[i].x, particles[i].y, PARTICLE_RADIUS);
+    }
+}
+
+int main() {
+    particle particle[2] = {
+        {50, 50, 100, 80, {1, 0, 0}},
+        {550, 550, -100, -80, {0, 0.5, 1}}
+    };
+
+    for (int frame = 0; frame <100; frame++) {
+        gd_clear();
+        for (int i = 0; i < 2; i++) {
+            stepParticle(&particle[i], TIME_STEP);
+        }
+        drawParticles(particle, 2);
+        gd_pause(20);
+    }
+
+    gd_save("partices.html");
+}
