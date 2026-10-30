@@ -81,6 +81,13 @@ void initialiseparticles(particle particles[], int n){
         particles[i].colour.b = randomdouble(0.3, 1);
     }
 }
+
+void stepsimulation(particle particles[], int n, double dt) {
+    for (int i = 0; i < n; i++) {
+        stepParticle(&particles[i], dt);
+    }
+}
+
 int main() {
     srand(time(NULL));
 
