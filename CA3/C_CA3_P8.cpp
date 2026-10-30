@@ -23,8 +23,31 @@ const int FRAME_PAUSE_MS =20;
 
 /* Part B*/
 void stepParticle(particle *p, double dt) {
+    const double minx = PARTICLE_RADIUS;
+    const double maxx = CANVAS_WIDTH - PARTICLE_RADIUS;
+    const double miny = PARTICLE_RADIUS;
+    const double maxy = CANVAS_HEIGHT - PARTICLE_RADIUS;
+
     p->x += p->velocity_x * dt;
     p->y += p->velocity_y * dt;
+
+    if (p->x < minx) {
+        p->x = minx;
+        p->velocity_x = -p->velocity_x;
+    }
+    else if (p->x > maxx) {
+        p->x = maxx;
+        p->velocity_x = -p->velocity_x;
+    }
+
+    if (p-> y < miny) {
+        p->y = miny;
+        p->velocity_y = -p->velocity_y;
+    }
+    else if (p->y > maxy) {
+        p->y = maxy;
+        p->velocity_y = -p->velocity_y;
+    }
 }
 
 void drawParticles(const particle particles[], int n) {
