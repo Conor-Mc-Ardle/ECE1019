@@ -21,3 +21,8 @@ const int NUM_PARTICLES = 5;
 const double TIME_STEP = 0.02;
 const int FRAME_PAUSE_MS =20;
 
+/* Part B*/
+void stepParticle(particle *p, double dt) {
+    p->x += p->velocity_x * dt;
+    p->y += p->velocity_y * dt;
+}
