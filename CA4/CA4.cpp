@@ -164,6 +164,16 @@ class Signal {
                 peakindex = i;
             }
         }
+        return samples[peakindex];
+    }
+
+    Signal operator+(const Signal& rhs) const {
+        Signal result(label + " + " + rhs.label, duration);
+
+        for (int i = 0; i < NUM_SAMPLES; i++) {
+            result.samples[i] = samples[i] + rhs.samples[i];
+        }
+        return result;
     }
 
     std::string tostring() const {
@@ -189,6 +199,22 @@ void sigtypetestcase() {
     checksigtype("triangle peak", nearly(tri.getSample(125).getValue(), 1));
     checksigtype("tostring", sine.tostring() == "sine (501 samples)");
 }
+
+void signaloperatortest() {
+    Signal sine("sine", SINE, 1, 1);
+    Signal square("square", SQUARE, 1, 1);
+
+    sine *= 2;
+    checksigtype("signal scaling", nearly(sine.getSample(125).getValue(), 2));
+
+    const SignalSample& peak = sine.findPeak();
+    checksigtype("peak search", nearly(std::fabs(peak.getValue()), 2));
+
+    Signal combined = sine + square;
+    checksigtype("signal addition", nearly(combined.getSample(125).getValue(), 3));
+
+    checksigtype("additional label", combined.tostring() == "sine + square (501 samples)");
+}
 int main() {
     std::string s1 = "hello!";
     std::cout << repeatString(s1, 3) << std::endl;
@@ -208,5 +234,7 @@ int main() {
     SigSampletestcases();
 
     sigtypetestcase();
+
+    signaloperatortest();
     return 0;
 }
