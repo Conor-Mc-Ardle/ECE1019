@@ -149,6 +149,23 @@ class Signal {
     const SignalSample& getSample(int index) const {return samples[index];}
     double getduration() const {return duration;}
     
+    void operator*=(double factor) {
+        for (int i = 0; i < NUM_SAMPLES; i++) {
+            samples[i] *= factor;
+        }
+
+    }
+
+    const SignalSample& findPeak() const {
+        int peakindex = 0;
+
+        for (int i = 1; i < NUM_SAMPLES; i++) {
+            if (std::fabs(samples[i].getValue()) > std::fabs(samples[peakindex].getValue())) {
+                peakindex = i;
+            }
+        }
+    }
+
     std::string tostring() const {
         return label + " (" + std::to_string(NUM_SAMPLES) + " samples)";
     }
