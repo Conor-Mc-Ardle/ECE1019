@@ -304,6 +304,46 @@ void signaldrawtest() {
     gd_text("Scale Sine + Triangle Singal", 400, 30);
     gd_save("signal_plot.html");
 }
+
+void fouriersquaredemo() {
+    const double f0 = 2;
+    const double duration = 1;
+    const int numharmonics = 10;
+
+    Signal exact("Square", SQUARE, f0, duration);
+    Signal approx("Approximation", duration);
+
+    gd_resetCanvasSize(800, 600);
+
+    for (int k = 0; k < numharmonics; k++) {
+        int n = 2 * k + 1;
+
+        Signal harmonic("h" + std::to_string(n), SINE, n * f0, duration);
+        harmonic *= 4 / (SIGNAL_PI * n);
+        approx = approx + harmonic;
+
+        gd_clear();
+
+        exact.draw(RED, 2, -1.5, 1.5);
+        approx.draw(BLUE, 3, -1.5, 1.5);
+
+        gd_setTextColor(BLACK);
+        gd_setTextSize(18);
+        gd_setTextAlignment(CENTER);
+        gd_text("Square wave: " + std::to_string(k + 1) + " harmonics(s) included", 400 ,30);
+
+        gd_setTextSize(14);
+        gd_setTextAlignment(RIGHT);
+        gd_setTextColor(RED);
+        gd_text("Exact square", 770, 20);
+        gd_setTextColor(BLUE);
+        gd_text("Fourier sum", 770 ,40);
+
+        gd_pause(500);
+    }
+
+    gd_save("squarefourier.html");
+}
 int main() {
     std::string s1 = "hello!";
     std::cout << repeatString(s1, 3) << std::endl;
@@ -327,5 +367,7 @@ int main() {
     signaloperatortest();
 
     signaldrawtest();
+
+    fouriersquaredemo();
     return 0;
 }
