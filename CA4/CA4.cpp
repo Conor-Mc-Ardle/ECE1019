@@ -28,6 +28,28 @@ void shuffle(std::string& s) {
     }
 }
 
+std::string compress(const std::string& s) {
+    std::string result;
+    std::size_t i = 0;
+
+    while (i < s.size()) {
+        std::size_t j = i;
+        while (j < s.size() && s[j] == s[i]) {
+            j++;
+        }
+
+        result += s[i];
+        std::size_t count = j - i;
+        if (count > 1) {
+            result += std::to_string(count);
+        }
+
+        i = j;
+    }
+
+    return result;
+}
+
 int main() {
     std::string s1 = "hello!";
     std::cout << repeatString(s1, 3) << std::endl;
@@ -37,5 +59,9 @@ int main() {
     std::string s2 = "abcdefghijklmnop";
     shuffle(s2);
     std::cout << s2 << std::endl;
+
+    std::cout << compress("aaabbcccccaagggggggggg") << std::endl;
+    std::cout << compress("ZZzzzzBcccd") << std::endl;
+    std::cout << compress("abcd") << std::endl;
     return 0;
 }
