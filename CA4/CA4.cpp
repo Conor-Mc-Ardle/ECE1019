@@ -50,6 +50,37 @@ std::string compress(const std::string& s) {
     return result;
 }
 
+class SignalSample{
+private: 
+    double time;
+    double value;
+
+public:
+    SignalSample() : time(0.0),value(0.0) {}
+
+    SignalSample(double t, double v) : time(t), value(v) {}
+
+    double getTime() const {
+        return time;
+    }
+    double getValue() const{
+        return value;
+    }
+
+    void setValue(double v) {value = v;}
+
+};
+
+void testSignalSample() {
+    SignalSample sample(0.5, 1.2);
+
+    SignalSample* p = &sample;
+    p->setValue(3.3);
+
+    const SignalSample& ref = sample;
+    std::cout << "time = " << ref.getTime() << "s, " << "value = " << ref.getValue() << "V" << std::endl;
+}
+
 int main() {
     std::string s1 = "hello!";
     std::cout << repeatString(s1, 3) << std::endl;
@@ -63,5 +94,7 @@ int main() {
     std::cout << compress("aaabbcccccaagggggggggg") << std::endl;
     std::cout << compress("ZZzzzzBcccd") << std::endl;
     std::cout << compress("abcd") << std::endl;
+
+    testSignalSample();
     return 0;
 }
