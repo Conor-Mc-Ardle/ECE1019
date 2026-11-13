@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <cmath>
+#include "GeoDraw.h"
 
 
 std::string repeatString(const std::string& s, unsigned int n) {
@@ -179,6 +180,54 @@ class Signal {
     std::string tostring() const {
         return label + " (" + std::to_string(NUM_SAMPLES) + " samples)";
     }
+
+    void draw(const Color& colour, unsigned int posintsize, double ymin, double ymax) const {
+        double left = 75;
+        double right = gd_getCanvasSizeX() - 30;
+        double top = 40;
+        double bottom = gd_getCanvasSizeY() - 65;
+
+        gd_setPenColor(BLACK);
+        gd_setPenWidth(2);
+
+        gd_line(left, top, left, bottom);
+        gd_line(left, bottom, right, bottom);
+
+        gd_setPenWidth(1);
+        gd_setTextColor(BLACK);
+        gd_setTextSize(12);
+
+        for (int i = 0; i <= 4; i++) {
+            double x = left + (right - left) * i / 4;
+            double t = duration * i / 4;
+
+            gd_line(x, bottom, x, bottom + 5);
+            gd_setTextAlignment(CENTER);
+            gd_text(gd_to_string(t), x, bottom + 20);
+
+            double y = bottom - (bottom - top) * i / 4;
+            double v = ymin + (ymax - ymin) * i / 4;
+
+            gd_line(left - 5, y, left, y);
+            gd_setTextAlignment(RIGHT);
+            gd_text(gd_to_string(v), left - 10, y + 5);
+        }
+
+        gd_setTextAlignment(CENTER);
+        gd_text("Time (s)", (left + right) / 2, bottom + 45);
+        gd_setTextAlignment(LEFT);
+        gd_text("Signal value", left, 20);
+
+        gd_setPenColor(colour);
+        gd_setPenWidth(posintsize);
+
+        for (int i = 0; i < NUM_SAMPLES; i++) {
+            double x = left + (samples[i].getTime() / duration) * (right - left);
+            double y = bottom - ((samples[i].getValue() - ymin) / (ymax - ymin)) * (bottom - top);
+
+            gd_point(x, y);
+        }
+    }
 };
 
 bool nearly(double a, double b) {return std::fabs(a - b) < 1e-9;}
@@ -215,6 +264,46 @@ void signaloperatortest() {
 
     checksigtype("additional label", combined.tostring() == "sine + square (501 samples)");
 }
+
+void signaldrawtest() {
+    Signal sine("Sine 1 Hz", SINE, 1, 1);
+    Signal triangle("Triangle 2 Hz", TRIANGLE, 2, 1);
+
+    sine *= 0.75;
+
+    Signal combined = sine + triangle;
+
+    gd_resetCanvasSize(800, 600);
+
+    combined.draw(BLUE, 2, -2, 2);
+
+    const SignalSample& peak = combined.findPeak();
+
+    double left = 75;
+    double right = gd_getCanvasSizeX() - 30;
+    double top = 40;
+    double bottom = gd_getCanvasSizeY() -65;
+
+    double peakX = left + (peak.getTime() / combined.getduration()) * (right - left);
+    double peakY = bottom - ((peak.getValue() - (-2)) / 4) * (bottom - top);
+
+    gd_setPenColor(RED);
+    gd_setPenWidth(3);
+    gd_circle(peakX, peakY, 9);
+
+    gd_setTextColor(RED);
+    gd_setTextSize(14);
+    gd_setTextAlignment(LEFT);
+
+    gd_text("Peak: " + gd_to_string(peak.getValue()) + "V", peakX + 12, peakY - 10);
+
+    gd_setTextColor(BLACK);
+    gd_setTextSize(18);
+    gd_setTextAlignment(CENTER);
+
+    gd_text("Scale Sine + Triangle Singal", 400, 30);
+    gd_save("signal_plot.html");
+}
 int main() {
     std::string s1 = "hello!";
     std::cout << repeatString(s1, 3) << std::endl;
@@ -236,5 +325,7 @@ int main() {
     sigtypetestcase();
 
     signaloperatortest();
+
+    signaldrawtest();
     return 0;
 }
