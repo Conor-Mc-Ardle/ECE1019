@@ -119,6 +119,59 @@ void SigSampletestcases() {
     printSample("a after *= 2", a);
 }
 
+const int NUM_SAMPLES = 501;
+const double SIGNAL_PI = std::acos(-1);
+enum SignalType {SINE, SQUARE, TRIANGLE};
+class Signal {
+    private:
+    std::string label;
+    double duration;
+    SignalSample samples[NUM_SAMPLES];
+
+    double timeat(int i) const {return duration * i / (NUM_SAMPLES - 1);}
+
+    public:
+    Signal(const std::string& label, double duration) : label(label), duration(duration) {
+        for (int i=0; i < NUM_SAMPLES; i++) {
+            samples[i] = SignalSample(timeat(i), 0);
+        }
+    }
+
+    Signal(const std::string& label, SignalType type, double frequency, double duration) : label(label), duration(duration) {
+        for (int i=0; i < NUM_SAMPLES; i++) {
+            double t = timeat(i);
+            double s = std::sin(2 * SIGNAL_PI * frequency * t);
+            double v = (type == SINE) ? s : (type == SQUARE) ? (s >= 0 ? 1 : -1) : (2 / SIGNAL_PI) * std::asin(s);
+            samples[i] = SignalSample(t, v);
+        }
+    }
+
+    const SignalSample& getSample(int index) const {return samples[index];}
+    double getduration() const {return duration;}
+    
+    std::string tostring() const {
+        return label + " (" + std::to_string(NUM_SAMPLES) + " samples)";
+    }
+};
+
+bool nearly(double a, double b) {return std::fabs(a - b) < 1e-9;}
+
+void checksigtype(const char* name, bool ok) {
+    std::cout << (ok ? "PASS: " : "FAIL: ") << name << std::endl;
+}
+
+void sigtypetestcase() {
+    Signal zero("zero", 2.0);
+    Signal sine("sine", SINE, 1, 1);
+    Signal square("square", SQUARE, 1, 1);
+    Signal tri("triangle", TRIANGLE, 1, 1);
+
+    checksigtype("zero value", nearly(zero.getSample(250).getValue(), 0));
+    checksigtype("sine peak", nearly(sine.getSample(125).getValue(), 1));
+    checksigtype("square high", nearly(square.getSample(125).getValue(), 1));
+    checksigtype("triangle peak", nearly(tri.getSample(125).getValue(), 1));
+    checksigtype("tostring", sine.tostring() == "sine (501 samples)");
+}
 int main() {
     std::string s1 = "hello!";
     std::cout << repeatString(s1, 3) << std::endl;
@@ -136,5 +189,7 @@ int main() {
     testSignalSample();
 
     SigSampletestcases();
+
+    sigtypetestcase();
     return 0;
 }
