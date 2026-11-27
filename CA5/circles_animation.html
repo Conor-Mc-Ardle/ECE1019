@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GeoDraw</title>
+<style>
+  canvas { border:1px solid #505050; display:block; }
+  #gdControls { width:600px; display:none; align-items:center; gap:10px; margin:10px 0 10px 0; font-family:Arial,sans-serif; color:#d0d0d0; }
+  #gdPlayPause { min-width:64px; background-color:#404040; color:#d0d0d0; border:1px solid #707070; border-radius:4px; padding:4px 10px; }
+  #gdSlider { flex:1; appearance:none; -webkit-appearance:none; background:transparent; }
+  #gdSlider::-webkit-slider-runnable-track { height:6px; background:#707070; border-radius:3px; }
+  #gdSlider::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:14px; margin-top:-4px; background:#909090; border:1px solid #505050; border-radius:50%; }
+  #gdSlider::-moz-range-track { height:6px; background:#707070; border-radius:3px; }
+  #gdSlider::-moz-range-progress { height:6px; background:#505050; border-radius:3px; }
+  #gdSlider::-moz-range-thumb { width:14px; height:14px; background:#909090; border:1px solid #505050; border-radius:50%; }
+</style>
+<script>
+
+window.onload=function(){
+const canvas=document.getElementById('myCanvas'),ctx=canvas.getContext('2d');
+const gdRGB=c=>'rgb'+c;
+function gdBg(c){ctx.fillStyle=gdRGB(c);ctx.fillRect(0,0,canvas.width,canvas.height);}
+function gdPt(x,y,r,c){ctx.beginPath();ctx.fillStyle=gdRGB(c);ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();}
+function gdLn(x1,y1,x2,y2,c,w){ctx.beginPath();ctx.strokeStyle=gdRGB(c);ctx.lineWidth=w;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+function gdCi(x,y,r,c,w,f){ctx.beginPath();if(f)ctx.fillStyle=gdRGB(c);else{ctx.strokeStyle=gdRGB(c);ctx.lineWidth=w;}ctx.arc(x,y,r,0,2*Math.PI);f?ctx.fill():ctx.stroke();}
+function gdPo(v,c,w,f){if(!v.length)return;ctx.beginPath();if(f)ctx.fillStyle=gdRGB(c);else{ctx.strokeStyle=gdRGB(c);ctx.lineWidth=w;}ctx.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)ctx.lineTo(v[i],v[i+1]);ctx.closePath();f?ctx.fill():ctx.stroke();}
+function gdTx(t,x,y,font,size,align,c,f){ctx.font=size+'px '+font;ctx.textAlign=align;ctx.textBaseline='middle';if(f){ctx.fillStyle=gdRGB(c);ctx.fillText(t,x,y);}else{ctx.strokeStyle=gdRGB(c);ctx.strokeText(t,x,y);}}
+gdBg('(255,255,255)');
+
+const gdFrames=[
+function(){gdPo([0.00,0.00,600.00,0.00,600.00,600.00,0.00,600.00],'(255,255,255)',1,1);gdLn(0.00,300.00,600.00,300.00,'(204,204,204)',1);gdLn(300.00,0.00,300.00,300.00,'(204,204,204)',1);gdTx('Sorted order: nearest to furthest from origin',300.00,25.00,'Arial',16,'center','(0,0,0)',1);gdCi(282.76,295.86,12.00,'(0,0,255)',2,0);},
+function(){gdCi(322.30,299.99,14.24,'(3,0,252)',2,0);},
+function(){gdCi(310.19,321.84,9.34,'(5,0,250)',2,0);},
+function(){gdCi(308.57,271.16,7.27,'(8,0,247)',2,0);},
+function(){gdCi(268.67,291.90,9.89,'(10,0,245)',2,0);},
+function(){gdCi(336.77,315.91,9.38,'(13,0,242)',2,0);},
+function(){gdCi(253.67,282.86,5.93,'(15,0,240)',2,0);},
+function(){gdCi(250.32,282.66,8.00,'(18,0,237)',2,0);},
+function(){gdCi(281.99,243.31,13.68,'(21,0,234)',2,0);},
+function(){gdCi(242.71,344.05,13.48,'(23,0,232)',2,0);},
+function(){gdCi(241.42,251.89,4.43,'(26,0,229)',2,0);},
+function(){gdCi(263.42,231.48,7.02,'(28,0,227)',2,0);},
+function(){gdCi(384.11,285.28,12.93,'(31,0,224)',2,0);},
+function(){gdCi(239.26,360.94,6.30,'(33,0,222)',2,0);},
+function(){gdCi(279.26,206.96,14.32,'(36,0,219)',2,0);},
+function(){gdCi(263.55,390.07,8.35,'(39,0,216)',2,0);},
+function(){gdCi(301.77,197.50,16.71,'(41,0,214)',2,0);},
+function(){gdCi(204.67,339.20,8.49,'(44,0,211)',2,0);},
+function(){gdCi(396.34,342.68,5.21,'(46,0,209)',2,0);},
+function(){gdCi(250.95,397.67,4.65,'(49,0,206)',2,0);},
+function(){gdCi(248.58,396.56,14.88,'(52,0,203)',2,0);},
+function(){gdCi(325.27,190.45,16.92,'(54,0,201)',2,0);},
+function(){gdCi(408.55,333.19,6.90,'(57,0,198)',2,0);},
+function(){gdCi(416.93,302.73,8.68,'(59,0,196)',2,0);},
+function(){gdCi(296.27,177.37,17.19,'(62,0,193)',2,0);},
+function(){gdCi(325.51,423.02,7.59,'(64,0,191)',2,0);},
+function(){gdCi(264.50,421.97,11.48,'(67,0,188)',2,0);},
+function(){gdCi(420.67,348.74,5.64,'(70,0,185)',2,0);},
+function(){gdCi(241.86,416.86,10.43,'(72,0,183)',2,0);},
+function(){gdCi(170.69,329.28,11.29,'(75,0,180)',2,0);},
+function(){gdCi(400.68,388.91,9.17,'(77,0,178)',2,0);},
+function(){gdCi(372.18,423.52,9.99,'(80,0,175)',2,0);},
+function(){gdCi(330.49,449.42,6.93,'(82,0,173)',2,0);},
+function(){gdCi(285.65,146.28,13.93,'(85,0,170)',2,0);},
+function(){gdCi(268.06,147.17,15.36,'(88,0,167)',2,0);},
+function(){gdCi(143.85,293.79,10.92,'(90,0,165)',2,0);},
+function(){gdCi(234.42,442.33,4.46,'(93,0,162)',2,0);},
+function(){gdCi(317.06,456.22,15.80,'(95,0,160)',2,0);},
+function(){gdCi(419.22,406.26,12.04,'(98,0,157)',2,0);},
+function(){gdCi(448.08,363.87,7.79,'(100,0,155)',2,0);},
+function(){gdCi(156.84,220.51,17.13,'(103,0,152)',2,0);},
+function(){gdCi(305.78,463.68,12.29,'(106,0,149)',2,0);},
+function(){gdCi(423.25,191.29,5.15,'(108,0,147)',2,0);},
+function(){gdCi(136.56,270.46,17.04,'(111,0,144)',2,0);},
+function(){gdCi(436.49,395.43,7.53,'(113,0,142)',2,0);},
+function(){gdCi(305.35,133.31,9.16,'(116,0,139)',2,0);},
+function(){gdCi(316.71,133.58,11.14,'(118,0,137)',2,0);},
+function(){gdCi(224.94,450.12,15.02,'(121,0,134)',2,0);},
+function(){gdCi(338.16,135.67,12.13,'(124,0,131)',2,0);},
+function(){gdCi(435.71,197.99,13.13,'(126,0,129)',2,0);},
+function(){gdCi(129.13,318.83,14.02,'(129,0,126)',2,0);},
+function(){gdCi(218.19,457.95,4.42,'(131,0,124)',2,0);},
+function(){gdCi(282.13,477.80,16.33,'(134,0,121)',2,0);},
+function(){gdCi(431.03,176.16,14.13,'(137,0,118)',2,0);},
+function(){gdCi(473.58,247.50,6.82,'(139,0,116)',2,0);},
+function(){gdCi(120.11,273.96,7.18,'(142,0,113)',2,0);},
+function(){gdCi(117.26,296.54,10.01,'(144,0,111)',2,0);},
+function(){gdCi(422.61,164.41,6.92,'(147,0,108)',2,0);},
+function(){gdCi(220.08,464.96,14.38,'(149,0,106)',2,0);},
+function(){gdCi(442.55,418.47,5.23,'(152,0,103)',2,0);},
+function(){gdCi(473.36,232.29,13.96,'(155,0,100)',2,0);},
+function(){gdCi(117.97,356.45,6.13,'(157,0,98)',2,0);},
+function(){gdCi(154.03,172.00,13.56,'(160,0,95)',2,0);},
+function(){gdCi(179.46,144.75,14.34,'(162,0,93)',2,0);},
+function(){gdCi(497.05,287.40,12.88,'(165,0,90)',2,0);},
+function(){gdCi(102.13,297.05,16.03,'(167,0,88)',2,0);},
+function(){gdCi(292.45,497.87,8.24,'(170,0,85)',2,0);},
+function(){gdCi(190.77,466.44,17.11,'(173,0,82)',2,0);},
+function(){gdCi(491.71,353.81,4.86,'(175,0,80)',2,0);},
+function(){gdCi(459.52,428.81,5.13,'(178,0,77)',2,0);},
+function(){gdCi(247.50,100.12,10.50,'(180,0,75)',2,0);},
+function(){gdCi(152.96,449.25,14.78,'(183,0,72)',2,0);},
+function(){gdCi(175.07,468.81,8.51,'(185,0,70)',2,0);},
+function(){gdCi(484.01,410.24,6.66,'(188,0,67)',2,0);},
+function(){gdCi(265.68,87.92,6.59,'(191,0,64)',2,0);},
+function(){gdCi(513.96,335.15,11.36,'(193,0,62)',2,0);},
+function(){gdCi(110.24,406.83,8.92,'(196,0,59)',2,0);},
+function(){gdCi(132.24,159.63,17.37,'(198,0,57)',2,0);},
+function(){gdCi(174.12,118.90,5.21,'(201,0,54)',2,0);},
+function(){gdCi(146.43,458.59,8.98,'(203,0,52)',2,0);},
+function(){gdCi(353.52,514.90,5.94,'(206,0,49)',2,0);},
+function(){gdCi(219.92,513.15,4.66,'(209,0,46)',2,0);},
+function(){gdCi(168.14,486.52,7.42,'(211,0,44)',2,0);},
+function(){gdCi(423.44,494.30,12.38,'(214,0,41)',2,0);},
+function(){gdCi(459.79,128.65,17.15,'(216,0,39)',2,0);},
+function(){gdCi(156.58,114.00,7.37,'(219,0,36)',2,0);},
+function(){gdCi(499.82,169.94,17.10,'(222,0,33)',2,0);},
+function(){gdCi(511.49,410.99,15.40,'(224,0,31)',2,0);},
+function(){gdCi(516.83,405.06,17.06,'(227,0,28)',2,0);},
+function(){gdCi(178.39,510.37,11.67,'(229,0,26)',2,0);},
+function(){gdCi(129.66,473.77,13.81,'(232,0,23)',2,0);},
+function(){gdCi(457.69,110.87,4.49,'(234,0,21)',2,0);},
+function(){gdCi(118.83,480.59,9.13,'(237,0,18)',2,0);},
+function(){gdCi(474.87,110.76,8.67,'(240,0,15)',2,0);},
+function(){gdCi(474.85,499.36,4.53,'(242,0,13)',2,0);},
+function(){gdCi(130.68,94.31,9.12,'(245,0,10)',2,0);},
+function(){gdCi(501.90,107.76,8.57,'(247,0,8)',2,0);},
+function(){gdCi(86.58,112.94,9.98,'(250,0,5)',2,0);},
+function(){gdCi(490.62,82.55,10.11,'(252,0,3)',2,0);},
+function(){gdCi(98.34,84.34,8.87,'(255,0,0)',2,0);},
+function(){gdLn(150.00,565.00,156.00,565.00,'(0,0,255)',10);gdLn(156.00,565.00,162.00,565.00,'(5,0,250)',10);gdLn(162.00,565.00,168.00,565.00,'(10,0,245)',10);gdLn(168.00,565.00,174.00,565.00,'(16,0,239)',10);gdLn(174.00,565.00,180.00,565.00,'(21,0,234)',10);gdLn(180.00,565.00,186.00,565.00,'(26,0,229)',10);gdLn(186.00,565.00,192.00,565.00,'(31,0,224)',10);gdLn(192.00,565.00,198.00,565.00,'(36,0,219)',10);gdLn(198.00,565.00,204.00,565.00,'(42,0,213)',10);gdLn(204.00,565.00,210.00,565.00,'(47,0,208)',10);gdLn(210.00,565.00,216.00,565.00,'(52,0,203)',10);gdLn(216.00,565.00,222.00,565.00,'(57,0,198)',10);gdLn(222.00,565.00,228.00,565.00,'(62,0,193)',10);gdLn(228.00,565.00,234.00,565.00,'(68,0,187)',10);gdLn(234.00,565.00,240.00,565.00,'(73,0,182)',10);gdLn(240.00,565.00,246.00,565.00,'(78,0,177)',10);gdLn(246.00,565.00,252.00,565.00,'(83,0,172)',10);gdLn(252.00,565.00,258.00,565.00,'(88,0,167)',10);gdLn(258.00,565.00,264.00,565.00,'(94,0,161)',10);gdLn(264.00,565.00,270.00,565.00,'(99,0,156)',10);gdLn(270.00,565.00,276.00,565.00,'(104,0,151)',10);gdLn(276.00,565.00,282.00,565.00,'(109,0,146)',10);gdLn(282.00,565.00,288.00,565.00,'(114,0,141)',10);gdLn(288.00,565.00,294.00,565.00,'(120,0,135)',10);gdLn(294.00,565.00,300.00,565.00,'(125,0,130)',10);gdLn(300.00,565.00,306.00,565.00,'(130,0,125)',10);gdLn(306.00,565.00,312.00,565.00,'(135,0,120)',10);gdLn(312.00,565.00,318.00,565.00,'(141,0,114)',10);gdLn(318.00,565.00,324.00,565.00,'(146,0,109)',10);gdLn(324.00,565.00,330.00,565.00,'(151,0,104)',10);gdLn(330.00,565.00,336.00,565.00,'(156,0,99)',10);gdLn(336.00,565.00,342.00,565.00,'(161,0,94)',10);gdLn(342.00,565.00,348.00,565.00,'(167,0,88)',10);gdLn(348.00,565.00,354.00,565.00,'(172,0,83)',10);gdLn(354.00,565.00,360.00,565.00,'(177,0,78)',10);gdLn(360.00,565.00,366.00,565.00,'(182,0,73)',10);gdLn(366.00,565.00,372.00,565.00,'(187,0,68)',10);gdLn(372.00,565.00,378.00,565.00,'(193,0,62)',10);gdLn(378.00,565.00,384.00,565.00,'(198,0,57)',10);gdLn(384.00,565.00,390.00,565.00,'(203,0,52)',10);gdLn(390.00,565.00,396.00,565.00,'(208,0,47)',10);gdLn(396.00,565.00,402.00,565.00,'(213,0,42)',10);gdLn(402.00,565.00,408.00,565.00,'(219,0,36)',10);gdLn(408.00,565.00,414.00,565.00,'(224,0,31)',10);gdLn(414.00,565.00,420.00,565.00,'(229,0,26)',10);gdLn(420.00,565.00,426.00,565.00,'(234,0,21)',10);gdLn(426.00,565.00,432.00,565.00,'(239,0,16)',10);gdLn(432.00,565.00,438.00,565.00,'(245,0,10)',10);gdLn(438.00,565.00,444.00,565.00,'(250,0,5)',10);gdLn(444.00,565.00,450.00,565.00,'(255,0,0)',10);gdTx('vector index 0',150.00,590.00,'Arial',14,'center','(0,0,0)',1);gdTx('vector index 99',450.00,590.00,'Arial',14,'center','(0,0,0)',1);}
+];
+const gdDelay=[80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,0];
+
+let gdCurrent=0,gdPlaying=false,gdTimer=null;
+const gdControls=document.getElementById('gdControls'),gdSlider=document.getElementById('gdSlider'),gdButton=document.getElementById('gdPlayPause');
+function gdUpdateUI(){if(gdFrames.length<2)return;gdSlider.value=gdCurrent;gdButton.textContent=gdPlaying?'Pause':'Play';}
+function gdStop(){gdPlaying=false;if(gdTimer!==null){clearTimeout(gdTimer);gdTimer=null;}gdUpdateUI();}
+function gdShow(n){gdStop();gdBg('(255,255,255)');gdCurrent=Math.max(0,Math.min(n,gdFrames.length-1));for(let i=0;i<=gdCurrent;i++)gdFrames[i]();gdUpdateUI();}
+function gdNext(){if(!gdPlaying)return;if(gdCurrent>=gdFrames.length-1){gdStop();return;}gdCurrent++;gdFrames[gdCurrent]();gdUpdateUI();if(gdCurrent>=gdFrames.length-1){gdStop();return;}gdTimer=setTimeout(gdNext,gdDelay[gdCurrent]);}
+function gdPlay(){if(gdFrames.length<2)return;if(gdCurrent>=gdFrames.length-1)gdShow(0);gdPlaying=true;gdUpdateUI();gdTimer=setTimeout(gdNext,gdDelay[gdCurrent]);}
+if(gdFrames.length){gdFrames[0]();gdUpdateUI();}
+if(gdFrames.length>1){gdSlider.max=gdFrames.length-1;gdControls.style.display='flex';gdSlider.oninput=function(){gdShow(Number(this.value));};gdButton.onclick=function(){gdPlaying?gdStop():gdPlay();};gdPlay();}
+
+};
+</script>
+</head>
+<body style="background-color:#404040;">
+  <canvas id="myCanvas" width="600" height="600"></canvas>
+  <div id="gdControls"><button id="gdPlayPause" type="button">Pause</button><input id="gdSlider" type="range" min="0" value="0" step="1"></div>
+<p style="font-family:Arial;font-size:10px;color:Gray"><br>&nbsp;Produced by GeoDraw-26.08 C/C++ Library. Author: Conor.McArdle@dcu.ie, 2026</p></body>
+</html>
